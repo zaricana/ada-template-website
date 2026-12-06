@@ -3,8 +3,8 @@
 ## Does clinically defined severity emerge from donor profiles? Where do profiles support or contradict the assigned clinical severity, and which cell types are most informative for separating particular severity groups?
 
 Shared methodological decisions are documented in
-[metadata exploration](01_metadata_exploration.ipynb) and
-[molecular exploration](02_molecular_exploration.ipynb).These methodological decisions are explained in introduction [introduction](introduction.md). 
+metadata exploration and
+molecular exploration.These methodological decisions are explained in introduction [introduction](introduction.md). 
 
 
 The first question is: *What are the samples that we are going to include into our analyses?*
