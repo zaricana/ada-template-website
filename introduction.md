@@ -40,14 +40,14 @@ Before diving into our aims, we need first to establish how versatile our data c
     <img src="images/Table_number_repartition_group_and_severity.png" 
          alt="Description of the image" 
          style="width: 100%; height: 400px; object-fit: contain; border-radius: 8px;">
-        <figcaption style="font-size: 0.85em; color: #fcfafa; 
+        <figcaption style="font-size: 0.85em; color: #212121; 
                        text-align: center; margin-top: 8px;">
             <strong>Table 1:</strong> Repartition of patient dand donors across group and severity.
     </figcaption>
   </div>
 
   <div style="flex: 1;">
-    <h3>Exploration metadata</h3>
+    <h3>Metadata exploration</h3>
     <p>
     First we present how many patients and donors were analysed in this study. Based on the numbers shown in Table 1, we can conclude that this is a good collection, with good control large groups, for statistical analyses. We will now analyse the demographic distribution in the following histograms.
     </p>
@@ -78,8 +78,10 @@ The age histogram shows an unequal distribution of cases according to the diseas
 
 The collection sites contribute differently in terms of disease severity. As observed previously, London site took into account only the Covid-19 manifested patients, hence the total lack of the Asymptomatic group. The Cambridge site has the equally represented all disease stages. 
 
+### Molecular exploration
+
 ![Exploring cell-type composition across groups and disease severity](images/Mean_cell_type_for_all_stages.png)
-*Figure 3: Cell-type composition across groups and disease severities.*
+*Figure 3: Cell-type composition across groups and disease severities (left) and their presence in the samples (right).*
 
 The 10 most abundant cell types account for approximately 75% of the mean cell-type composition across all groups and disease severities.
 
@@ -89,6 +91,24 @@ A particularly interesting pattern emerges among the less frequently detected ce
 
 These rare populations include B-cell malignancies, T helper 17 (Th17) cells and cells associated with the megakaryocyte lineage.
 
+
+![Expression availability by severity group](images/Expression_availability_by_severity.png)
+*Figure 4: Expression availability by severity.*
+
+We have also established in what fraction of patients the given cell type is present. As expected, the major steady-state (physiologic condition) cell types are present in all patient severity groups. This table also shows us that the Severe and Critical groups have unique cell types (e.g. HSC_proliferating, Mono_prolif), which should be further investigated. 
+
+
+![Trade-off between cell-type coverage and donors](images/Trade-off_cell_coverage.png)
+*Figure 5: Trade-off between cewll-type coverage and donors.*
+
+We investigate how different cell-type coverage thresholds affect the number of available cell types and the number of donors with expression profiles. This allows us to identify a reasonable trade-off between molecular diversity and cohort size. Increasing the coverage threshold reduces the number of selected cell types but increases the number of donors with good profiles. Beyond a threshold of 90%, the number of retained cell types decreases considerably. We therefore initially select a threshold of 90%, retaining 13 cell types and 69 out of 89 donors (77.5%), as a compromise between molecular diversity and donor retention. We will assess the sensitivity of our results to this choice in Aim 1.
+
+
+
+![Donor retention by severity and threshold](images/Donor_retention_by_severity.png)
+*Figure 6: Donor retention by severity and threshold.*
+
+In this heatmap we can see how the threshold affects the retention within each severity group. With 95% of coverage the retention percentage between the groups is similar. For Asymptomatic the retention rate will be constant except for the 70% threshold where 33% is kept, only. The retention fraction in the Mild group is relatively constant between 70% to 90% threshold. For Severe and Critical stages there are less than 50% retained donors at threshold lower than 80%.
 
 
 ## Prepossessing
