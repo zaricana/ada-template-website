@@ -120,7 +120,7 @@ The filtering results in only 0.2% cell loss: initial number of cells is 647366 
 
 
 ![Filtering threasold selection](images/Filtering_threasholds.png)
-*Figure 4:  Effect of different minimum cell thresholds on data retention.*
+*Figure 7:  Effect of different minimum cell thresholds on data retention.*
 
 The second filtering was applied to ensure that enough cells of the same identity are present in each sample. Here we introduce the term “sample-cell type pairs” which defines the number of cells per cell type in the given sample. In order to determine the appropriate minimum threshold to use, we analysed how different thresholds affect the percentage of sample-cell type pairs remain after applying the filtering with this specific threshold.
 
@@ -128,7 +128,7 @@ As shown in Figure 4, the fraction of remaining sample-cell type pairs decreases
 
 
 ![Distribution of the group and the severity after the filtering parts](images/Distribution_of_remaining_groups_and_severitiy.png)
-*Figure 5: Distibution of the remaining data across the groups and severity*
+*Figure 8: Distibution of the remaining data across the groups and severity*
 
 In this graph we address the question if the last filter did not result is imbalanced information loss. Here are displayed the remaining data distributed into study groups as well as the disease severity. 
 
