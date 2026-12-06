@@ -33,6 +33,30 @@ This website will first walk you through how donor profiles are constructed and 
 Before diving into our aims, we need first to establish how versatile our data collection is. For this reason we explore the data and perform some preprocessing and filtering in order to keep only those we are interested in.
 
 ## Exploration
+
+<div style="display: flex; align-items: center; gap: 20px;">
+
+  <div style="flex: 1;">
+    <img src="images/Table_number_repartition_group_and_severity.png" 
+         alt="Description of the image" 
+         style="width: 100%; height: 400px; object-fit: contain; border-radius: 8px;">
+        <figcaption style="font-size: 0.85em; color: #fcfafa; 
+                       text-align: center; margin-top: 8px;">
+            <strong>Table 1:</strong> Repartition of patient dand donors across group and severity.
+    </figcaption>
+  </div>
+
+  <div style="flex: 1;">
+    <h3>Exploration metadata</h3>
+    <p>
+    First we present how many patients and donors were analysed in this study. Based on the numbers shown in Table 1, we can conclude that this is a good collection, with good control large groups, for statistical analyses. We will now analyse the demographic distribution in the following histograms.
+    </p>
+  </div>
+
+</div>
+
+
+
 We assess the data in order to determine if the gender, age interval or the collection site influence  the Covid-19 status and severity. Our result could be summarized as follows: 
 
 ![Sample distribution in relation to gender, age interval and site of collection](images/Covid_status.png)
@@ -90,6 +114,15 @@ In this graph we address the question if the last filter did not result is imbal
 
 In the group case, the LPS group is the one that lost the most data points (around 48%).  The three other groups have all kept around 60% of they data samples. 
 For the severity histogram, the two stages that are the most affected are: Asymptomatic with 57.05% and Critical with 60.28% data conserved.
-After these filtering steps, the genes detected in fewer than three cells across the remaining dataset were excluded. This results in removing 688 genes (2.78%), so 24049 remain.
+After sample-level filtering, the cells kept were grouped by sample and cell type and their raw gene counts were aggregated to generate pseudobulk profiles. During this process, genes detected in fewer than three cells in the dataset were excluded. This gene-level filtering removed 698 genes (2.82%), leaving 24039 for further analysis. In total, 3264 samples-cell type pseudobulk profiles were generated.
+The aggregated counts were subsequently normalised to 10,000 counts per profile, followed by log1p-transformed to obtain comparable expression profiles across samples.
 
-The remaining cells were then grouped by sample, donor and cell type. Raw gene counts were summed within each sample–cell type pair to generate sample-level expression profiles. These aggregated counts were subsequently normalised to 10,000 counts per profile and log1p-transformed to obtain comparable expression profiles across samples.
+Finally, the cell type composition of each sample was calculated after sample-cell type pair filtering and saved separately. Sample-level metadata were also retained, including only features with constant values across all cells belonging to the same sample. 
+
+
+Sample and donor identifiers were inspected to detect repeated samples and inconsistency in donors assignments. In Newcastle, samples collected at different point in time were assigned to the same donor when available in the dataset with the original sample identifier preserved. 
+We also explore the missing data: in groups time_after_LPS  and Severity  131 and 41 values do not exist, respectively. 
+
+
+We then identify donors that has multiple samples (the same patient_id but two different sample_ids). The result is that there are 14 donors with multiple samples. In our result table, we can see that the group severity and Day_from_onset column does not change between different samples (the only column that changes is the collection_day). We decided to keep the earliest available sample per donor. The exceptions were made if the later timepoint for the same patient contains more cell counts (better quality sample, with more information).
+

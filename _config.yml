@@ -7,6 +7,10 @@ navigation:
     url: /
   - title: Introduction
     url: introduction
+  - title: Aim1
+    url: aim1
+  - title: Aim2
+    url: aim2
   - title: Method
     url: method
   - title: Results
