@@ -10,6 +10,13 @@ molecular exploration.These methodological decisions are explained in introducti
 The first question is: *What are the samples that we are going to include into our analyses?*
 
 Based on the coverage, we initially restrict the molecular representation to cell types with available expression profiles for at least 90% of COVID-19 donors. This would mean having 69 out of 89 donors available, meaning 77.5%. More importantly, this would lead to the even lower retention among Critical donors.  Hence, to retain more donors, we allow a limited number of missing cell-type profiles, which will be imputed after covariate adjustment. By allowing at most three missing cell-type profiles per donor, we retain 86 donors (96.6%), with only 2.7% of donor–cell-type profiles requiring imputation. We proceed with this representation and will assess the sensitivity of our results to this choice using complete profiles.
+The final retained cohort comprises the following patients: 
+-	9 Asymptomatic
+-	23 Mild
+-	30 Moderate
+-	12 Severe
+-	12 Critical
+
 
 
 The next question is: *How many genes per cell type and donor are to be taken for profiling?*
@@ -18,7 +25,7 @@ For each well-covered cell type, we normalize the raw pseudobulk counts to log-C
 For any data analyses, it is crucial to establish what parameters contribute the most to the variance.  Therefore, in this part of the study, we construct three molecular representations to investigate the influence of age and collection site on molecular structure:
 
 - The first representation is named **Unadjusted** and contains the original expression profiles.
-- The second one is **Severity-blind**, in which the age and site effects are analyses without accounting for clinical severity.
+- The second one is **Severity-blind**, in which the age and site effects are subtracted  without accounting for clinical severity.
 - **Severity-preserving**  representation considers age, site and clinical severity in the regression model.
 
 Covariate adjustment has to be performed separately for each cell type because, as explained above, some donors are missing between one and three cell-type profiles. Therefore, each cell type was represented by a regression, in which the rank, residual degrees of freedom and condition number were calculated.
